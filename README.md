@@ -38,8 +38,9 @@ What changed in each version: [CHANGES.md](CHANGES.md).
 - Install Visual Studio 2022 Community with the "Desktop development with C++" workload, and its C++/CLI support.
 - Install PowerShell 7 (`winget install --id Microsoft.PowerShell --source winget`), used by the post-build step.
 - Install 7-Zip (https://www.7-zip.org/download.html) to `C:\Program Files\7-Zip`, used by `BuildAll.cmd`.
-- Run `BuildAll.cmd` to build everything and the per-game folders, or build `FFBArcadePlugin/Dinput8Wrapper.sln`
-  and `FFBPluginGUI/FFBPluginGUI.sln` in Release, x86 then x64.
+- Run `BuildAll.cmd` to build everything and the per-game folders, packed in "FFB Arcade Plugin <version>.7z" at the
+  root of the repository (no zip), or build `FFBArcadePlugin/Dinput8Wrapper.sln` and `FFBPluginGUI/FFBPluginGUI.sln`
+  in Release, x86 then x64.
 
 ## Versions and releases
 

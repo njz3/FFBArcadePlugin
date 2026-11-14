@@ -223,10 +223,8 @@ if not defined Build set /p Build=<..\Version.txt
 
 cd %ffbpluginx86_path%
 
-:: 7-Zip adds to an existing archive: start from an empty one
-if exist "..\..\FFB Arcade Plugin %Build%.zip" del "..\..\FFB Arcade Plugin %Build%.zip"
+:: One archive, 7z (no zip). 7-Zip adds to an existing archive: start from an empty one
 if exist "..\..\FFB Arcade Plugin %Build%.7z" del "..\..\FFB Arcade Plugin %Build%.7z"
-"C:\Program Files\7-Zip\7z.exe" a "..\..\FFB Arcade Plugin %Build%.zip" ".\*"
 "C:\Program Files\7-Zip\7z.exe" a "..\..\FFB Arcade Plugin %Build%.7z" ".\*"
 
 cd %start_path%
