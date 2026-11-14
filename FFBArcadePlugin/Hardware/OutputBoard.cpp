@@ -22,11 +22,22 @@ namespace ffb
 	{
 	}
 
+	// MAME names the outputs of a device after its tag: in MAME 0.289 the games whose board is the
+	// "mainpcb" device (Hard Drivin', Race Drivin', the X Board and System 32 games) send "mainpcb:wheel",
+	// "mainpcb:lamp1"... The name without that prefix.
+	static const char* WithoutMainBoard(const char* name)
+	{
+		static const char prefix[] = "mainpcb:";
+		const size_t length = sizeof(prefix) - 1;
+		return strncmp(name, prefix, length) == 0 ? name + length : name;
+	}
+
 	bool OutputBoard::Is(const char* name, std::initializer_list<const char*> outputs)
 	{
+		const char* shortName = WithoutMainBoard(name);
 		for (const char* output : outputs)
 		{
-			if (strcmp(name, output) == 0)
+			if (strcmp(name, output) == 0 || strcmp(shortName, output) == 0)
 				return true;
 		}
 		return false;

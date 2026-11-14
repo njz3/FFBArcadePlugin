@@ -99,6 +99,8 @@ marked *MAME njz3* use `wheel_motor` outputs that the official MAME 0.289 does n
 
 - Ace Driver
 - Ace Driver: Victory Lap
+- Afterburner II
+- Alien 3: The Gun
 - Beast Busters
 - California Speed
 - Cart Fury
@@ -114,6 +116,7 @@ marked *MAME njz3* use `wheel_motor` outputs that the official MAME 0.289 does n
 - Ghoul Panic
 - GTI Club
 - Gun Buster
+- Hard Drivin' (and Hard Drivin' Airborne)
 - Hyperdrive
 - Indy 500 (*MAME njz3*)
 - Laser Ghost
@@ -126,6 +129,7 @@ marked *MAME njz3* use `wheel_motor` outputs that the official MAME 0.289 does n
 - Outrunners
 - Point Blank 2
 - Power Drift
+- Race Drivin'
 - Racing Jam
 - Racing Jam 2
 - Rail Chase
@@ -189,8 +193,6 @@ The force feedback works, but the game's analog inputs do not.
 
 #### Games that do not work yet
 
-- **Hard Drivin', Race Drivin', Afterburner II, Alien 3**: MAME 0.289 names their outputs with the `mainpcb:` prefix,
-  which the plugin does not read yet.
 - **Side by Side, Side by Side 2**: they need the CPU overclocked (MAME's sliders, cheats on) to be playable, and even
   then are not considered working.
 

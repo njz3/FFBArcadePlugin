@@ -43,7 +43,7 @@ namespace ffb
 		Device& device2;
 		Device& device3;
 
-		// True when name is one of the outputs
+		// True when name is one of the outputs, also with the "mainpcb:" prefix of MAME (OutputBoard.cpp)
 		static bool Is(const char* name, std::initializer_list<const char*> outputs);
 
 		// The constant force of these boards: a KeptConstant, unless the UseConstantInf setting is 0

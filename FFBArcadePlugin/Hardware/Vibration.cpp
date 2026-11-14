@@ -49,8 +49,8 @@ namespace ffb
 			return Is(name, { "Player3_Gun_Recoil", "P3_Gun_Recoil" });
 		case Kind::WheelVibration:
 			if (player == 0)
-				return Is(name, { "MA_Steering_Wheel_motor", "mainpcb:MA_Steering_Wheel_motor", "upright_wheel_motor", "Vibration_motor", "Wheel_vibration", "Wheel_Vibration", "genout2" });
-			return Is(name, { "MB_Steering_Wheel_motor", "mainpcb:MB_Steering_Wheel_motor" });
+				return Is(name, { "MA_Steering_Wheel_motor", "upright_wheel_motor", "Vibration_motor", "Wheel_vibration", "Wheel_Vibration", "genout2" });
+			return Is(name, { "MB_Steering_Wheel_motor" });
 		case Kind::JalecoVibration:
 			return Is(name, { "led2" }); // kept apart: led2 could be another output in other games
 		default:

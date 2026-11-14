@@ -7,6 +7,10 @@ between two tags is named `<version>.<commits since the tag>-g<commit>` (see `Wr
 
 ## Unreleased
 
+- MAME: Hard Drivin', Hard Drivin' Airborne, Race Drivin', Afterburner II and Alien 3 have their force feedback,
+  recoil or seat vibration. MAME 0.289 names the outputs of their main board `mainpcb:wheel`, `mainpcb:lamp1`,
+  `mainpcb:Player1_Gun_Recoil`, and the plugin only knew the short names. Every board now takes both. Out Runners
+  and Super Monaco GP, which already listed the `mainpcb:` names, are unchanged. Not tested in these games yet.
 - Tests: the differential test of the refactor is in the repository, `python Tests/difftest.py`. It compiles the
   games of the last commit and of the working tree into a test program, runs every game, rom and emulator window
   in both, in 32 and 64 bits, and lists the games whose effects, memory writes, hooks or settings changed
