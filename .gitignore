@@ -12,3 +12,4 @@ FFB Arcade Plugin v2.0.0.??
 /FFBPluginGUI/FFBPluginGUI/x64
 /Version.h
 /dist/
+__pycache__/

@@ -22,7 +22,7 @@ Ce document suit la factorisation du plugin (`FFBArcadePlugin`) et de sa GUI (`F
 3. Table d'exports de `dinput8.dll` identique (`dumpbin /exports`), pour x64 et x86.
 4. Relecture du diff : comparaison mécanique des adresses, clés `.ini` et valeurs par défaut (script), puis relecture humaine des parties réécrites.
 5. Pour les étapes à risque, test en jeu des jeux concernés (liste donnée dans chaque étape).
-6. Test différentiel (voir la refonte orientée objet ci-dessous) : l'ancien et le nouveau code, compilés dans un programme de test avec des simulations, doivent demander exactement les mêmes effets, écritures mémoire, crochets et réglages.
+6. Test différentiel, `python Tests/difftest.py` (voir Tests/README.md) : l'ancien et le nouveau code, compilés dans un programme de test avec des simulations, doivent demander exactement les mêmes effets, écritures mémoire, crochets et réglages ; une correction de bug ne doit changer que les jeux qu'elle vise.
 
 ## Refonte orientée objet — fait (novembre 2026)
 
@@ -48,7 +48,9 @@ Les fichiers d'entrées de Demul et M2Emulator sont devenus des classes (`DemulI
 - 1 460 exécutions, en 32 bits et en 64 bits : tous les jeux et toutes les roms MAME/Supermodel/Flycast, avec deux FFBPlugin.ini (valeurs par défaut, et une valeur pour chaque clé) et deux graines, 3 000 boucles chacune ;
 - 186 exécutions de Demul, M2Emulator et Road Fighters 3D avec la fenêtre de chaque jeu, leurs threads et les entrées du volant activées.
 
-Toutes identiques à chaque commit. Les jeux peu couverts (crochets d'API, threads) ont été relus deux fois, ligne à ligne, et certains testés avec des valeurs orientées. Quatre jeux MAME ont été lancés dans MAME. Rien n'a encore été testé sur les bornes.
+Toutes identiques à chaque commit. Les jeux peu couverts (crochets d'API, threads) ont été relus deux fois, ligne à ligne, et certains testés avec des valeurs orientées. Quatre jeux MAME ont été lancés dans MAME. La version 2.1.0.21 a ensuite été testée sur les deux bornes (9 jeux TeknoParrot, 7 jeux MAME) : mêmes effets qu'avec la 2.1.0.13.
+
+Ce programme de test est maintenant dans le dépôt, sous `Tests/` (`python Tests/difftest.py`, voir Tests/README.md), pour les classes de `Core/` : il compare le dernier commit et l'arbre de travail. L'adaptateur de l'ancienne interface, qui a servi à comparer 5b650e8 et la refonte, n'a pas été gardé.
 
 ## Bugs repérés pendant la refonte orientée objet, conservés
 

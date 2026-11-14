@@ -7,6 +7,10 @@ between two tags is named `<version>.<commits since the tag>-g<commit>` (see `Wr
 
 ## Unreleased
 
+- Tests: the differential test of the refactor is in the repository, `python Tests/difftest.py`. It compiles the
+  games of the last commit and of the working tree into a test program, runs every game, rom and emulator window
+  in both, in 32 and 64 bits, and lists the games whose effects, memory writes, hooks or settings changed
+  (Tests/README.md).
 - Code: every game is a class of `Core/` (base `ffb::Game`, effects through `ffb::Wheel`, memory through
   `ffb::Memory` with named, typed addresses, hooks through `ffb::Hooks`), the force feedback boards of the emulated
   games are classes of `Hardware/`, the MAME/Supermodel/Flycast games a table, the settings `ffb::Config`, and the

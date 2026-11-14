@@ -26,6 +26,10 @@ What changed in each version: [CHANGES.md](CHANGES.md).
     `MAMEOutputs.cpp` (MAME64.dll) and `MAMENetworkOutputs.cpp` (network).
   - [REFACTOR.md](REFACTOR.md): how the code was moved to these classes, and the bugs found on the way.
 - `FFBPluginGUI/`: the GUI, FFBPluginGUI.exe (C++/CLI, .NET Framework 4.7.2, MetroFramework).
+- `Tests/`: the differential test, `python Tests/difftest.py`: compiles the games of the last commit and of the
+  working tree into a test program with simulated game memory, emulator outputs and devices, runs every game and
+  rom in both, and lists the games whose effects, memory writes or hooks changed. Run it before each commit that
+  touches `Core/`, `Hardware/` or `GameFiles/`; see [Tests/README.md](Tests/README.md).
 - `FFBArcadePlugin/Config/FFBPlugin.ini`: the master settings file. The build writes from it one FFBPlugin.ini per
   game profile (`Release.Win32/<profile>/FFBPlugin.ini`); ship the profile's, never the master one (GameId=-1).
 
