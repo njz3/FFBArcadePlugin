@@ -1,11 +1,12 @@
 <#
 .SYNOPSIS
-    Builds the plugin and the GUI, then packs the x64 MAME release zip and its .sha256.
+    Builds the plugin and the GUI, then packs the x64 MAME release in a 7z archive with its .sha256.
 
 .DESCRIPTION
     Builds both solutions in Release, x86 then x64 (the x86 build's post-build step writes the
     "MAME 64bit Outputs" profile of FFBPlugin.ini), then puts in
-    <OutDir>\FFBArcadePlugin-<version>-njz3-windows-x64\ and in the zip of the same name:
+    <OutDir>\FFBArcadePlugin-<version>-njz3-windows-x64\ and in the 7z archive of the same name
+    (7-Zip, C:\Program Files\7-Zip):
         dinput8.dll, SDL2.dll                  FFBArcadePlugin\Release.x64
         MAME64.dll                             FFBArcadePlugin
         FFBPlugin.ini                          FFBArcadePlugin\Release.Win32\MAME 64bit Outputs (GameId=22)
@@ -13,7 +14,7 @@
         FFBPluginGUI.exe, MetroFramework*.dll  FFBPluginGUI\x64\Release
     <version> comes from Version.h (Write-Version.ps1): "2.1.0" on the tagged commit,
     "2.1.0.3-g22f99dd" between two tags. It refuses to run with changes that are not committed,
-    unless -AllowDirty, so that a zip always matches a commit.
+    unless -AllowDirty, so that an archive always matches a commit.
 
 .EXAMPLE
     powershell -ExecutionPolicy Bypass -File Make-Release.ps1 -OutDir ..\releases
@@ -74,28 +75,29 @@ foreach ($name in 'dinput8.dll', 'FFBPluginGUI.exe') {
 }
 if ((Get-Content -LiteralPath $files['FFBPlugin.ini'] -Raw) -notmatch '(?m)^GameId=22\r?$') { throw 'FFBPlugin.ini is not the MAME 64bit Outputs profile (GameId=22)' }
 
+$sevenZip = Join-Path $env:ProgramFiles '7-Zip\7z.exe'
+if (-not (Test-Path -LiteralPath $sevenZip)) { $sevenZip = (Get-Command 7z.exe -ErrorAction SilentlyContinue).Source }
+if (-not $sevenZip) { throw '7-Zip not found: install it to C:\Program Files\7-Zip' }
+
 $name = "FFBArcadePlugin-$version-njz3-windows-x64"
 New-Item -ItemType Directory -Force $OutDir | Out-Null
 $OutDir = (Resolve-Path -LiteralPath $OutDir).Path
 $folder = Join-Path $OutDir $name
-$zip = "$folder.zip"
+$archive = "$folder.7z"
 if (Test-Path -LiteralPath $folder) { Remove-Item -LiteralPath $folder -Recurse -Force }
-if (Test-Path -LiteralPath $zip) { Remove-Item -LiteralPath $zip -Force }
+if (Test-Path -LiteralPath $archive) { Remove-Item -LiteralPath $archive -Force }
 New-Item -ItemType Directory $folder | Out-Null
 foreach ($f in $files.Keys) { Copy-Item -LiteralPath $files[$f] (Join-Path $folder $f) }
 
-# entries named with '/', whatever the PowerShell and .NET versions
-Add-Type -AssemblyName System.IO.Compression, System.IO.Compression.FileSystem
-$archive = [IO.Compression.ZipFile]::Open($zip, 'Create')
+# run from OutDir so that the entries are <name>/<file>
+Push-Location -LiteralPath $OutDir
 try {
-    [void]$archive.CreateEntry("$name/")
-    foreach ($f in $files.Keys) {
-        [void][IO.Compression.ZipFileExtensions]::CreateEntryFromFile($archive, (Join-Path $folder $f), "$name/$f", 'Optimal')
-    }
+    & $sevenZip a -t7z -bso0 -bsp0 $archive $name
+    if ($LASTEXITCODE -ne 0) { throw "7-Zip failed ($LASTEXITCODE)" }
 }
-finally { $archive.Dispose() }
+finally { Pop-Location }
 
-$hash = (Get-FileHash -LiteralPath $zip -Algorithm SHA256).Hash.ToLower()
-[IO.File]::WriteAllText("$zip.sha256", "$hash  $name.zip`n", (New-Object Text.UTF8Encoding $false))
-"$zip"
+$hash = (Get-FileHash -LiteralPath $archive -Algorithm SHA256).Hash.ToLower()
+[IO.File]::WriteAllText("$archive.sha256", "$hash  $name.7z`n", (New-Object Text.UTF8Encoding $false))
+"$archive"
 "SHA256 $hash"

@@ -37,7 +37,8 @@ What changed in each version: [CHANGES.md](CHANGES.md).
 
 - Install Visual Studio 2022 Community with the "Desktop development with C++" workload, and its C++/CLI support.
 - Install PowerShell 7 (`winget install --id Microsoft.PowerShell --source winget`), used by the post-build step.
-- Install 7-Zip (https://www.7-zip.org/download.html) to `C:\Program Files\7-Zip`, used by `BuildAll.cmd`.
+- Install 7-Zip (https://www.7-zip.org/download.html) to `C:\Program Files\7-Zip`, used by `BuildAll.cmd` and
+  `Make-Release.ps1`.
 - Run `BuildAll.cmd` to build everything and the per-game folders, packed in "FFB Arcade Plugin <version>.7z" at the
   root of the repository (no zip), or build `FFBArcadePlugin/Dinput8Wrapper.sln` and `FFBPluginGUI/FFBPluginGUI.sln`
   in Release, x86 then x64.
@@ -50,4 +51,5 @@ What changed in each version: [CHANGES.md](CHANGES.md).
   tagged commit, "2.1.0.3-g22f99dd" three commits later, "-dirty" with changes that are not committed. It goes in the
   file properties of dinput8.dll and FFBPluginGUI.exe, in the GUI's title and at the top of FFBlog.txt.
 - `Make-Release.ps1 -OutDir <folder>` builds both solutions and packs the x64 MAME release
-  (`FFBArcadePlugin-<version>-njz3-windows-x64.zip` and its `.sha256`). It refuses changes that are not committed.
+  (`FFBArcadePlugin-<version>-njz3-windows-x64.7z` and its `.sha256`, no zip). It refuses changes that are not
+  committed.
