@@ -27,7 +27,7 @@ private:
 	static constexpr INT_PTR OtherLptIo[] = { 0x402CA0, 0x402C50, 0x402BC0 }; // emptied
 
 	// The rumble lasts RumbleLength and is renewed every RumbleRenewal while it is not 0, so that it
-	// ends by itself if the game is killed (the constant force is renewed by the plugin)
+	// ends by itself if the game is killed
 	static const UINT32 RumbleLength = 1000; // ms
 	static const ULONGLONG RumbleRenewal = 300; // ms
 	static constexpr float NoForceYet = 2.0f;

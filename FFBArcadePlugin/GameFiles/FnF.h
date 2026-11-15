@@ -36,7 +36,7 @@ protected:
 
 private:
 	// The rumble lasts RumbleLength and is renewed every RumbleRenewal while it is not 0, so that it
-	// ends by itself if the game is killed (the constant force is renewed by the plugin)
+	// ends by itself if the game is killed
 	static const UINT32 RumbleLength = 1000; // ms
 	static const ULONGLONG RumbleRenewal = 300; // ms
 

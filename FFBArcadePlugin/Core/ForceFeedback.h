@@ -52,8 +52,8 @@ namespace ffb
 	public:
 		// Constant force for FeedbackLength
 		virtual void Constant(Direction direction, double strength) = 0;
-		// Constant force that lasts until the next call changes it (a strength of 0 stops it). It is
-		// renewed by the plugin and ends by itself within 1 s if the game is killed.
+		// Constant force that lasts until the next call changes it (a strength of 0 stops it): an infinite
+		// effect, started once, then updated. It stays on the device if the game is killed.
 		virtual void KeptConstant(Direction direction, double strength) = 0;
 
 		virtual void Spring(double strength) = 0;

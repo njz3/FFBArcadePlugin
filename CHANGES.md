@@ -40,11 +40,15 @@ between two tags is named `<version>.<commits since the tag>-g<commit>` (see `Wr
 - FNF, FNF Drift, FNF SuperCars: the effects are changed, or stopped, only when the force the game writes changes.
   They were played at each write, that is at each frame: 442771 effects in a minute of FNF Drift at a high frame
   rate. The force is now the constant effect that lasts until it is changed (ConstantInf), and so is the rumble.
-- No infinite effect left: the default centering and friction, Springi and ConstantInf used to be infinite, and
-  stayed on the device when the game is killed (TerminateProcess), since the plugin then runs no more code. They
-  now last 1 s and the FFB loop starts them again every 300 ms while they last, so they end by themselves within
-  1 s of a kill. A finite effect of the game in the same slot stops the renewal, as it replaced the infinite one.
-  The FNF rumble lasts 1 s too, renewed the same way while the force is not 0.
+- The default centering and friction, Springi and ConstantInf are infinite effects, started once and then only
+  updated, as in Endprodukt's plugin. The builds 2.1.0.13 to 2.1.0.25 played them for 1 s and started them again
+  every 300 ms, so that they end by themselves when the game is killed (TerminateProcess). But starting a playing
+  effect restarts it, and wheels cut the force for a moment: a user had cut-offs in Speed Up, whose force is held
+  for long. Seen at the vJoy level in a race of Speed Up: the constant force and the default centering were
+  started again about every 315 ms; they are now started once. The cost is back: a killed game leaves its last
+  force on the wheel. The default centering is still updated rather than restarted when it is set again, and a
+  DefaultFriction of 0 is not played. The FNF rumble still lasts 1 s, renewed every 300 ms while the force is
+  not 0.
 - Exit: the forces are stopped and the devices closed when the game calls ExitProcess (hooked), while its
   threads still run, instead of in DLL_PROCESS_DETACH, where the other threads have been killed, maybe holding
   an SDL lock, which could hang the exit. DLL_PROCESS_DETACH only stops the forces if that did not happen.

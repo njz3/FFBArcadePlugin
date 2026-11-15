@@ -456,30 +456,28 @@ static void RunEffect(SDL_Haptic* device, int effectId, SDL_HapticEffect& effect
 
 // EFFECTS THAT LAST UNTIL THEY ARE CHANGED
 // The default centering and friction, Springi and ConstantInf last until the game changes or stops
-// them. They used to be infinite: when the game is killed (TerminateProcess, as some launchers do),
-// the plugin runs no more code, and an infinite effect stays on the device. They are now played for
-// KeptEffectLength and renewed by the FFB loop every KeptEffectRenewal while they last, so they end
-// by themselves within KeptEffectLength once the game is gone.
-static const Uint32 KeptEffectLength = 1000; // ms
-static const ULONGLONG KeptEffectRenewal = 300; // ms
+// them: they are infinite, started once, then only updated. Starting a playing effect again restarts
+// it, and many wheels then cut the force for a moment: 2.1.0.13 to 2.1.0.25 played them for 1 s and
+// started them again every 300 ms, and the constant force of Speed Up was cut three times a second.
+// The cost: when the game is killed (TerminateProcess, as some launchers do), the plugin runs no more
+// code, and the last of these effects stays on the device.
 
 struct KeptEffect
 {
 	const int* id; // in `effects`, set by Initialize
 	bool running;
-	ULONGLONG renewed; // GetTickCount64 of the last start
 };
 
-static KeptEffect keptConstant = { &effects.effect_constant_id, false, 0 };
-static KeptEffect keptSpring = { &effects.effect_spring_id, false, 0 };
-static KeptEffect keptFriction = { &effects.effect_friction_id, false, 0 };
+static KeptEffect keptConstant = { &effects.effect_constant_id, false };
+static KeptEffect keptSpring = { &effects.effect_spring_id, false };
+static KeptEffect keptFriction = { &effects.effect_friction_id, false };
 // The effects of these slots are also triggered by other threads than the FFB loop (MAME outputs,
 // game hooks): every use of the three slots holds this lock.
 static SRWLOCK keptEffectsLock = SRWLOCK_INIT;
 
-// Updates the effect of the slot, whose length is KeptEffectLength, and starts it if it is not running;
-// RenewKeptEffects then starts it again before it ends. Called with keptEffectsLock held.
-static void PlayKeptEffect(KeptEffect& kept, SDL_HapticEffect& effect)
+// Updates the effect of the slot and starts it, `iterations` times, if it is not running.
+// Called with keptEffectsLock held.
+static void PlayKeptEffect(KeptEffect& kept, SDL_HapticEffect& effect, Uint32 iterations)
 {
 	if (haptic == NULL || *kept.id < 0)
 	{
@@ -490,8 +488,7 @@ static void PlayKeptEffect(KeptEffect& kept, SDL_HapticEffect& effect)
 	SDL_HapticUpdateEffect(haptic, *kept.id, &effect);
 	if (!kept.running)
 	{
-		SDL_HapticRunEffect(haptic, *kept.id, 1);
-		kept.renewed = GetTickCount64();
+		SDL_HapticRunEffect(haptic, *kept.id, iterations);
 		kept.running = true;
 	}
 }
@@ -504,28 +501,13 @@ static void StopKeptEffect(KeptEffect& kept)
 	kept.running = false;
 }
 
-// Plays a finite effect of the game in the slot of a kept one, which is no longer renewed
+// Plays a finite effect of the game in the slot of a kept one, which it replaces: the next kept effect of
+// the slot is started again
 static void RunInKeptSlot(KeptEffect& kept, SDL_HapticEffect& effect)
 {
 	AcquireSRWLockExclusive(&keptEffectsLock);
 	kept.running = false;
 	RunEffect(haptic, *kept.id, effect);
-	ReleaseSRWLockExclusive(&keptEffectsLock);
-}
-
-// Called by the FFB loop, every 16 ms
-static void RenewKeptEffects()
-{
-	ULONGLONG now = GetTickCount64();
-	AcquireSRWLockExclusive(&keptEffectsLock);
-	for (KeptEffect* kept : { &keptConstant, &keptSpring, &keptFriction })
-	{
-		if (kept->running && haptic != NULL && *kept->id >= 0 && now - kept->renewed >= KeptEffectRenewal)
-		{
-			SDL_HapticRunEffect(haptic, *kept->id, 1);
-			kept->renewed = now;
-		}
-	}
 	ReleaseSRWLockExclusive(&keptEffectsLock);
 }
 
@@ -592,7 +574,8 @@ void TriggerConstantEffect(int direction, double strength)
 bool ConstantInfHoldsAtZero = false;
 
 // Constant effect that lasts until the next call, which only updates it (restarting it at each update
-// makes some wheels jerk); it is renewed by the FFB loop (see KeptEffect). A strength of 0 stops it.
+// makes some wheels jerk): an effect of FeedbackLength repeated without end (see KeptEffect), as in
+// Endprodukt's plugin. A strength of 0 stops it.
 void TriggerConstantInfEffect(int direction, double strength)
 {
 	AcquireSRWLockExclusive(&keptEffectsLock);
@@ -601,8 +584,7 @@ void TriggerConstantInfEffect(int direction, double strength)
 	else
 	{
 		SDL_HapticEffect tempEffect = ConstantEffect(direction, strength);
-		tempEffect.constant.length = KeptEffectLength;
-		PlayKeptEffect(keptConstant, tempEffect);
+		PlayKeptEffect(keptConstant, tempEffect, SDL_HAPTIC_INFINITY);
 	}
 	ReleaseSRWLockExclusive(&keptEffectsLock);
 }
@@ -614,7 +596,7 @@ void TriggerFrictionEffectWithDefaultOption(double strength, bool isDefault)
 		strength = DoubleStrength(strength);
 
 	SHORT coeff = ScaleCoefficient(strength, DefaultForceLimits());
-	SDL_HapticEffect tempEffect = ConditionEffect(SDL_HAPTIC_FRICTION, isDefault ? KeptEffectLength : config.feedbackLength, coeff);
+	SDL_HapticEffect tempEffect = ConditionEffect(SDL_HAPTIC_FRICTION, isDefault ? SDL_HAPTIC_INFINITY : config.feedbackLength, coeff);
 	tempEffect.condition.left_sat[0] = 0xFFFF;
 	tempEffect.condition.right_sat[0] = 0xFFFF;
 
@@ -626,7 +608,7 @@ void TriggerFrictionEffectWithDefaultOption(double strength, bool isDefault)
 		if (coeff == 0) // nothing to keep playing
 			StopKeptEffect(keptFriction);
 		else
-			PlayKeptEffect(keptFriction, tempEffect);
+			PlayKeptEffect(keptFriction, tempEffect, 1);
 		ReleaseSRWLockExclusive(&keptEffectsLock);
 	}
 }
@@ -662,7 +644,7 @@ void TriggerDamperEffect(double strength)
 // kept: lasts until another spring replaces it (DefaultCentering, Springi), see KeptEffect
 static void RunSpringEffect(SHORT coeff, bool kept, Sint32 directionY)
 {
-	SDL_HapticEffect tempEffect = ConditionEffect(SDL_HAPTIC_SPRING, kept ? KeptEffectLength : config.feedbackLength, coeff);
+	SDL_HapticEffect tempEffect = ConditionEffect(SDL_HAPTIC_SPRING, kept ? SDL_HAPTIC_INFINITY : config.feedbackLength, coeff);
 	tempEffect.condition.direction.dir[0] = 1;
 	tempEffect.condition.direction.dir[1] = directionY; //Y Position
 	tempEffect.condition.left_sat[0] = (short)(coeff * 2.0); //Needed for Logitech G920 wheel
@@ -674,7 +656,7 @@ static void RunSpringEffect(SHORT coeff, bool kept, Sint32 directionY)
 	else
 	{
 		AcquireSRWLockExclusive(&keptEffectsLock);
-		PlayKeptEffect(keptSpring, tempEffect);
+		PlayKeptEffect(keptSpring, tempEffect, 1);
 		ReleaseSRWLockExclusive(&keptEffectsLock);
 	}
 }
@@ -1290,7 +1272,6 @@ DWORD WINAPI FFBLoop(LPVOID lpParam)
 	{
 		if (game != nullptr)
 			game->Update();
-		RenewKeptEffects();
 		Sleep(16);
 	}
 	ffb::Log::Write("about to exit FFBLoop");
@@ -1457,7 +1438,7 @@ static void StopPlugin()
 		|| WaitForSingleObject(ffbLoopThread, 500) == WAIT_OBJECT_0;
 	DisableEffects();
 	AcquireSRWLockExclusive(&keptEffectsLock);
-	keptConstant.running = keptSpring.running = keptFriction.running = false; // no more renewals
+	keptConstant.running = keptSpring.running = keptFriction.running = false; // all stopped below
 	ReleaseSRWLockExclusive(&keptEffectsLock);
 
 	// Stopping the forces first: a wheel may keep the last force once the game is gone
