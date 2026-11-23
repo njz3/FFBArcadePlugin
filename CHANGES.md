@@ -9,8 +9,9 @@ between two tags is named `<version>.<commits since the tag>-g<commit>` (see `Wr
 
 - MAME: Dangerous Curves (dangcurv, dangcurvj) and Aqua Jet have their force feedback, with their pages in the GUI
   and their settings in FFBPlugin.ini (DangCurv, AquaJet). Dangerous Curves drives its wheel motor like Side by Side,
-  through `wheel_motor`, but the other way round: in a race of MAME 0.289 its force always pulls the wheel back to the
-  centre, with the values that Side by Side sends from the other side. Aqua Jet has no wheel motor: the air spring
+  through `wheel_motor`, and is decoded the same way: in a race its force pulls the wheel back to the centre. (The
+  2.1.0.29 build reversed it, after a test that set the wheel input from Lua, which skips the PORT_REVERSE of the
+  game's wheel: on a cabinet it pushed the wheel outwards.) Aqua Jet has no wheel motor: the air spring
   that shakes its jet ski (`mcuout7`, on for 0.15 to 1.4 s about twice a second in a race) is played as a vibration,
   with the sine and rumble settings, like the wheel vibration of Double Axle. The other Side by Side versions of
   MAME (sidebsj, sidebsja, sidebsjb, sidebs2u) are known too. Cyber Cycles and Alpine Racer have no force feedback
