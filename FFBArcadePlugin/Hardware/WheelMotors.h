@@ -106,6 +106,7 @@ namespace ffb
 		void OnOutput(const char* name, int value) override;
 	private:
 		bool reversed;
+		bool started = false; // the game has set the motor to idle once
 	};
 
 	// Super Chase: no output, its force is read in the memory of the emulated game, found by a pattern scan

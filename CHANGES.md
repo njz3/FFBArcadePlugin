@@ -15,6 +15,9 @@ between two tags is named `<version>.<commits since the tag>-g<commit>` (see `Wr
   with the sine and rumble settings, like the wheel vibration of Double Axle. The other Side by Side versions of
   MAME (sidebsj, sidebsja, sidebsjb, sidebs2u) are known too. Cyber Cycles and Alpine Racer have no force feedback
   hardware (lamps; a lock of the steps between games).
+- Side by Side 1 and 2, Dangerous Curves: no force while the game starts. At power on these games write 16 to
+  `wheel_motor` for 8 to 17 s before they set their motor to idle (30 or 31), and the plugin played it as a force of
+  about 50% that pulled the wheel to one side. The motor is now read from its first idle value on.
 - MAME: Hard Drivin', Hard Drivin' Airborne, Race Drivin', Afterburner II and Alien 3 have their force feedback,
   recoil or seat vibration. MAME 0.289 names the outputs of their main board `mainpcb:wheel`, `mainpcb:lamp1`,
   `mainpcb:Player1_Gun_Recoil`, and the plugin only knew the short names. Every board now takes both. Out Runners

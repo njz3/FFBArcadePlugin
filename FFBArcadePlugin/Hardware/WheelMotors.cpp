@@ -297,6 +297,15 @@ namespace ffb
 
 		int v = value & 0x1F;
 
+		// At power on the games write 16 (0x80 on the port) for 8 to 17 s, before they set the motor to idle
+		// (0x1E or 0x1F): a force of about 50% that pulled the wheel to one side while the game started
+		if (!started)
+		{
+			if (v != 0x1E && v != 0x1F)
+				return;
+			started = true;
+		}
+
 		// 0 (off) and 0x1E/0x1F (attract mode, idle): no force
 		if (v == 0 || v == 0x1E || v == 0x1F)
 		{
