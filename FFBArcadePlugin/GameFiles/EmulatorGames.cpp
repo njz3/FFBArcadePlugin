@@ -47,6 +47,8 @@ namespace
 	OutputBoard* WheelVibration() { return new OnOffMotors(OnOffMotors::Kind::WheelVibration); }
 	OutputBoard* JalecoVibration() { return new OnOffMotors(OnOffMotors::Kind::JalecoVibration); }
 	OutputBoard* SeatVibration() { return new OnOffMotors(OnOffMotors::Kind::SeatVibration); }
+	OutputBoard* AirSpring() { return new OnOffMotors(OnOffMotors::Kind::AirSpring); }
+	OutputBoard* DangerousCurvesWheelMotor() { return new SideBySideWheelMotor(true); }
 }
 
 // roms, suffix of the settings, settings, force feedback hardware
@@ -119,8 +121,10 @@ static const EmulatorGame games[] = {
 	{ { "stcc", "stcca", "stccb" }, L"STCC", Racing, Make<Model2DriveBoard> },
 	{ { "victlapw", "victlap" }, L"AceDriverVictory", Racing, Make<AceDriverWheelMotor> },
 	{ { "acedrvrw", "acedrive" }, L"AceDriver", Racing, Make<AceDriverWheelMotor> },
-	{ { "sidebs" }, L"SideBS", Racing, Make<SideBySideWheelMotor> },
-	{ { "sidebs2", "sidebs2j", "sidebs2ja" }, L"SideBS2", Racing, Make<SideBySideWheelMotor> },
+	{ { "sidebs", "sidebsj", "sidebsja", "sidebsjb" }, L"SideBS", Racing, Make<SideBySideWheelMotor> },
+	{ { "sidebs2", "sidebs2u", "sidebs2j", "sidebs2ja" }, L"SideBS2", Racing, Make<SideBySideWheelMotor> },
+	{ { "dangcurv", "dangcurvj" }, L"DangCurv", Racing, DangerousCurvesWheelMotor },
+	{ { "aquajet" }, L"AquaJet", Force | Alternative | FeedbackLength | Spring | Sine | Rumble, AirSpring },
 	{ { "drivedge" }, L"DriversEdge", Racing, Make<DriversEdgeWheelMotor> },
 	{ { "speedup", "speedup10", "speedup12", "speedup20", "speedup20a", "speedup21" }, L"SpeedUp", Racing, Make<SignedWheelMotor> },
 	// Flycast

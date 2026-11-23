@@ -222,6 +222,8 @@
     <ClCompile Include="GameFiles\DriversEdge.cpp" />
     <ClCompile Include="GameFiles\SideBS.cpp" />
     <ClCompile Include="GameFiles\SideBS2.cpp" />
+    <ClCompile Include="GameFiles\DangCurv.cpp" />
+    <ClCompile Include="GameFiles\AquaJet.cpp" />
     <ClCompile Include="GameFiles\SpeedUp.cpp" />
     <ClCompile Include="GameFiles\SuperMonacoGP.cpp" />
     <ClCompile Include="GameFiles\ChaseBombers.cpp" />
@@ -418,6 +420,8 @@
     <ClInclude Include="GameFiles\DriversEdge.h" />
     <ClInclude Include="GameFiles\SideBS.h" />
     <ClInclude Include="GameFiles\SideBS2.h" />
+    <ClInclude Include="GameFiles\DangCurv.h" />
+    <ClInclude Include="GameFiles\AquaJet.h" />
     <ClInclude Include="GameFiles\SpeedUp.h" />
     <ClInclude Include="GameFiles\SuperMonacoGP.h" />
     <ClInclude Include="GameFiles\CaliforniaSpeed.h" />

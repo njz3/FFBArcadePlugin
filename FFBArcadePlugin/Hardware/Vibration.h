@@ -29,6 +29,7 @@ namespace ffb
 			WheelVibration,  // Outrunners, Turbo Out Run, Cadillacs and Dinosaurs, Double Axle: up to 2 players
 			JalecoVibration, // Cisco Heat, F1 Grand Prix Star 1 and 2: led2
 			SeatVibration,   // After Burner II: lamp1
+			AirSpring,       // Aqua Jet: mcuout7, the air spring that shakes the jet ski, played as wheel vibration
 		};
 
 		explicit OnOffMotors(Kind kind) : kind(kind) {}

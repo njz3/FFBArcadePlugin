@@ -101,6 +101,7 @@ marked *MAME njz3* use `wheel_motor` outputs that the official MAME 0.289 does n
 - Ace Driver: Victory Lap
 - Afterburner II
 - Alien 3: The Gun
+- Aqua Jet: the air spring that shakes the jet ski is played as a vibration of the wheel (sine and rumble settings)
 - Beast Busters
 - California Speed
 - Cart Fury
@@ -108,6 +109,7 @@ marked *MAME njz3* use `wheel_motor` outputs that the official MAME 0.289 does n
 - Cisco Heat
 - Cruis'n USA
 - Cruis'n World
+- Dangerous Curves
 - Daytona USA (*MAME njz3*)
 - Dirt Dash
 - Driver's Edge (*MAME njz3*)
@@ -195,6 +197,11 @@ The force feedback works, but the game's analog inputs do not.
 
 - **Side by Side, Side by Side 2**: they need the CPU overclocked (MAME's sliders, cheats on) to be playable, and even
   then are not considered working.
+
+#### Games without force feedback hardware
+
+- **Cyber Cycles**: the player leans the bike, no motor moves it; its outputs are lamps.
+- **Alpine Racer 1 and 2**: the motor of the steps only locks them between games.
 
 ### Model 2 Emulator
 

@@ -94,12 +94,18 @@ namespace ffb
 		int previous[4] = { 0 }; // last values of the wheel output, previous[0] the latest
 	};
 
-	// Side by Side 1 and 2: 5 bits, even values from the left, odd values from the right, the lowest the strongest
+	// Taito JC wheel motor, the wheel_motor output (bits 3-7 of the port): bit 0 the side, bits 1-4 the
+	// torque, the lowest the strongest. Side by Side 1 and 2: even values from the left, odd values from
+	// the right. Dangerous Curves (reversed): the other way. In a race its force always pulls the wheel
+	// back to the centre, with even values when it is turned to the right (measured in MAME 0.289).
 	class SideBySideWheelMotor : public OutputBoard
 	{
 	public:
-		const char* Name() const override { return "SideBSActive"; }
+		explicit SideBySideWheelMotor(bool reversed = false) : reversed(reversed) {}
+		const char* Name() const override { return reversed ? "DangCurvActive" : "SideBSActive"; }
 		void OnOutput(const char* name, int value) override;
+	private:
+		bool reversed;
 	};
 
 	// Super Chase: no output, its force is read in the memory of the emulated game, found by a pattern scan

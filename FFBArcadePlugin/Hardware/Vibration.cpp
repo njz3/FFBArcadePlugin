@@ -28,6 +28,7 @@ namespace ffb
 		case Kind::GunRecoil: return "LightGunActive";
 		case Kind::WheelVibration: return "RacingActive1";
 		case Kind::JalecoVibration: return "RacingActive2";
+		case Kind::AirSpring: return "AquaJetActive";
 		default: return "AfterburnerActive";
 		}
 	}
@@ -53,6 +54,8 @@ namespace ffb
 			return Is(name, { "MB_Steering_Wheel_motor" });
 		case Kind::JalecoVibration:
 			return Is(name, { "led2" }); // kept apart: led2 could be another output in other games
+		case Kind::AirSpring:
+			return Is(name, { "mcuout7" }); // the lamps and fan of other Super System 22 games are mcuout too
 		default:
 			return Is(name, { "lamp1" });
 		}
@@ -76,7 +79,7 @@ namespace ffb
 			}
 		}
 
-		const bool sine = kind == Kind::WheelVibration || kind == Kind::JalecoVibration;
+		const bool sine = kind == Kind::WheelVibration || kind == Kind::JalecoVibration || kind == Kind::AirSpring;
 		for (int player = 0; player < players; player++)
 		{
 			Device& device = DeviceOf(player);

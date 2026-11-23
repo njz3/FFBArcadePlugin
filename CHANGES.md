@@ -7,6 +7,14 @@ between two tags is named `<version>.<commits since the tag>-g<commit>` (see `Wr
 
 ## Unreleased
 
+- MAME: Dangerous Curves (dangcurv, dangcurvj) and Aqua Jet have their force feedback, with their pages in the GUI
+  and their settings in FFBPlugin.ini (DangCurv, AquaJet). Dangerous Curves drives its wheel motor like Side by Side,
+  through `wheel_motor`, but the other way round: in a race of MAME 0.289 its force always pulls the wheel back to the
+  centre, with the values that Side by Side sends from the other side. Aqua Jet has no wheel motor: the air spring
+  that shakes its jet ski (`mcuout7`, on for 0.15 to 1.4 s about twice a second in a race) is played as a vibration,
+  with the sine and rumble settings, like the wheel vibration of Double Axle. The other Side by Side versions of
+  MAME (sidebsj, sidebsja, sidebsjb, sidebs2u) are known too. Cyber Cycles and Alpine Racer have no force feedback
+  hardware (lamps; a lock of the steps between games).
 - MAME: Hard Drivin', Hard Drivin' Airborne, Race Drivin', Afterburner II and Alien 3 have their force feedback,
   recoil or seat vibration. MAME 0.289 names the outputs of their main board `mainpcb:wheel`, `mainpcb:lamp1`,
   `mainpcb:Player1_Gun_Recoil`, and the plugin only knew the short names. Every board now takes both. Out Runners

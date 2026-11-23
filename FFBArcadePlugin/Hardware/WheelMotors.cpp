@@ -305,6 +305,8 @@ namespace ffb
 		}
 
 		Direction direction = (v & 1) ? Direction::FromRight : Direction::FromLeft;
+		if (reversed)
+			direction = Opposite(direction);
 
 		int steps = (v + 1) / 2; // 1 to 15
 		if (steps > 15)
