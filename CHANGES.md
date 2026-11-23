@@ -18,6 +18,8 @@ between two tags is named `<version>.<commits since the tag>-g<commit>` (see `Wr
 - Side by Side 1 and 2, Dangerous Curves: no force while the game starts. At power on these games write 16 to
   `wheel_motor` for 8 to 17 s before they set their motor to idle (30 or 31), and the plugin played it as a force of
   about 50% that pulled the wheel to one side. The motor is now read from its first idle value on.
+- GUI: the Sine Period of Double Axle is saved as SinePeriodDAxle, the setting the plugin reads (it was saved as
+  SinePeriodDAxlet).
 - MAME: Hard Drivin', Hard Drivin' Airborne, Race Drivin', Afterburner II and Alien 3 have their force feedback,
   recoil or seat vibration. MAME 0.289 names the outputs of their main board `mainpcb:wheel`, `mainpcb:lamp1`,
   `mainpcb:Player1_Gun_Recoil`, and the plugin only knew the short names. Every board now takes both. Out Runners
