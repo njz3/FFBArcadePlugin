@@ -126,6 +126,8 @@ static const EmulatorGame games[] = {
 	{ { "aquajet" }, L"AquaJet", Force | Alternative | FeedbackLength | Spring | Sine | Rumble, AirSpring },
 	{ { "drivedge" }, L"DriversEdge", Racing, Make<DriversEdgeWheelMotor> },
 	{ { "speedup", "speedup10", "speedup12", "speedup20", "speedup20a", "speedup21" }, L"SpeedUp", Racing, Make<SignedWheelMotor> },
+	{ { "batlgear" }, L"BattleGear", Racing, Make<SignedWheelMotor> },
+	{ { "batlgr2", "batlgr2a" }, L"BattleGear2", Racing, Make<SignedWheelMotor> },
 	// Flycast
 	{ { "INITIAL D\n", "INITIAL D Ver.2\n", "INITIAL D Ver.3\n" }, L"InitialD", Racing | Doubles, Make<InitialDMidiBoard> },
 	{ { "THE KING OF ROUTE66\n" }, L"KingOfRoute66", Racing | Doubles, Make<InitialDMidiBoard> },

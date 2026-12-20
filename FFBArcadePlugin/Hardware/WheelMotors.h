@@ -18,7 +18,8 @@ along with FFB Arcade Plugin.If not, see < https://www.gnu.org/licenses/>.
 namespace ffb
 {
 	// Signed 8-bit force on the wheel output of the Midway and Atari games (California Speed, Rush
-	// 2049, Hyperdrive, Vapor TRX, Cart Fury) and of Speed Up: 0x01-0x7F force from the right,
+	// 2049, Hyperdrive, Vapor TRX, Cart Fury), of Speed Up and of Battle Gear 1 and 2 (whose MAME driver
+	// turns the level and side of its motor into this encoding): 0x01-0x7F force from the right,
 	// 0x80-0xFF from the left
 	class SignedWheelMotor : public OutputBoard
 	{

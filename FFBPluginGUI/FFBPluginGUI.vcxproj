@@ -224,6 +224,8 @@
     <ClCompile Include="GameFiles\SideBS2.cpp" />
     <ClCompile Include="GameFiles\DangCurv.cpp" />
     <ClCompile Include="GameFiles\AquaJet.cpp" />
+    <ClCompile Include="GameFiles\BattleGear.cpp" />
+    <ClCompile Include="GameFiles\BattleGear2.cpp" />
     <ClCompile Include="GameFiles\SpeedUp.cpp" />
     <ClCompile Include="GameFiles\SuperMonacoGP.cpp" />
     <ClCompile Include="GameFiles\ChaseBombers.cpp" />
@@ -422,6 +424,8 @@
     <ClInclude Include="GameFiles\SideBS2.h" />
     <ClInclude Include="GameFiles\DangCurv.h" />
     <ClInclude Include="GameFiles\AquaJet.h" />
+    <ClInclude Include="GameFiles\BattleGear.h" />
+    <ClInclude Include="GameFiles\BattleGear2.h" />
     <ClInclude Include="GameFiles\SpeedUp.h" />
     <ClInclude Include="GameFiles\SuperMonacoGP.h" />
     <ClInclude Include="GameFiles\CaliforniaSpeed.h" />

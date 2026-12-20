@@ -60,6 +60,12 @@
     <ClCompile Include="GameFiles\AquaJet.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
+    <ClCompile Include="GameFiles\BattleGear.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="GameFiles\BattleGear2.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
     <ClCompile Include="GameFiles\SpeedUp.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
@@ -600,6 +606,12 @@
       <Filter>Header Files</Filter>
     </ClInclude>
     <ClInclude Include="GameFiles\AquaJet.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="GameFiles\BattleGear.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="GameFiles\BattleGear2.h">
       <Filter>Header Files</Filter>
     </ClInclude>
     <ClInclude Include="GameFiles\SpeedUp.h">

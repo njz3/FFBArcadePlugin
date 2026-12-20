@@ -7,6 +7,12 @@ between two tags is named `<version>.<commits since the tag>-g<commit>` (see `Wr
 
 ## Unreleased
 
+- MAME: Battle Gear (batlgear) and Battle Gear 2 (batlgr2, batlgr2a) have their force feedback, with their pages in
+  the GUI and their settings in FFBPlugin.ini (BattleGear, BattleGear2). They need MAME njz3 mame3d, whose Type Zero
+  driver sends their wheel motor as `wheel_motor` in the encoding of Speed Up: the I/O CPU of the game writes a
+  level (0-15) and a side once a frame, and in a race the force pulls the wheel back to the centre, stronger the
+  further it is turned, and at the crashes. No force while the game starts or in its menus. Battle Gear 2 writes
+  the same ports, but its force in a race is not measured yet.
 - MAME: Dangerous Curves (dangcurv, dangcurvj) and Aqua Jet have their force feedback, with their pages in the GUI
   and their settings in FFBPlugin.ini (DangCurv, AquaJet). Dangerous Curves drives its wheel motor like Side by Side,
   through `wheel_motor`, and is decoded the same way: in a race its force pulls the wheel back to the centre. (The

@@ -27,6 +27,8 @@ along with FFB Arcade Plugin GUI.If not, see < https://www.gnu.org/licenses/>.
 #include "GameFiles/SideBS2.h"
 #include "GameFiles/DangCurv.h"
 #include "GameFiles/AquaJet.h"
+#include "GameFiles/BattleGear.h"
+#include "GameFiles/BattleGear2.h"
 #include "GameFiles/SuperMonacoGP.h"
 #include "GameFiles/SpeedUp.h"
 #include "GameFiles/DriversEdge.h"
@@ -170,6 +172,8 @@ namespace FFBPluginGUI {
     private: MetroFramework::Controls::MetroButton^ metroButton64;
     private: MetroFramework::Controls::MetroButton^ metroButton65;
     private: MetroFramework::Controls::MetroButton^ metroButton66;
+    private: MetroFramework::Controls::MetroButton^ metroButton67;
+    private: MetroFramework::Controls::MetroButton^ metroButton68;
 
 
     public:
@@ -333,6 +337,8 @@ namespace FFBPluginGUI {
             this->metroButton64 = (gcnew MetroFramework::Controls::MetroButton());
             this->metroButton65 = (gcnew MetroFramework::Controls::MetroButton());
             this->metroButton66 = (gcnew MetroFramework::Controls::MetroButton());
+            this->metroButton67 = (gcnew MetroFramework::Controls::MetroButton());
+            this->metroButton68 = (gcnew MetroFramework::Controls::MetroButton());
             this->SuspendLayout();
             // 
             // metroButton1
@@ -395,7 +401,7 @@ namespace FFBPluginGUI {
             // 
             // metroButton3
             // 
-            this->metroButton3->Location = System::Drawing::Point(254, 337);
+            this->metroButton3->Location = System::Drawing::Point(254, 366);
             this->metroButton3->Name = L"metroButton3";
             this->metroButton3->Size = System::Drawing::Size(216, 23);
             this->metroButton3->TabIndex = 5;
@@ -406,7 +412,7 @@ namespace FFBPluginGUI {
             // 
             // metroButton4
             // 
-            this->metroButton4->Location = System::Drawing::Point(23, 366);
+            this->metroButton4->Location = System::Drawing::Point(23, 395);
             this->metroButton4->Name = L"metroButton4";
             this->metroButton4->Size = System::Drawing::Size(216, 23);
             this->metroButton4->TabIndex = 7;
@@ -417,7 +423,7 @@ namespace FFBPluginGUI {
             // 
             // metroButton5
             // 
-            this->metroButton5->Location = System::Drawing::Point(23, 395);
+            this->metroButton5->Location = System::Drawing::Point(23, 424);
             this->metroButton5->Name = L"metroButton5";
             this->metroButton5->Size = System::Drawing::Size(216, 23);
             this->metroButton5->TabIndex = 8;
@@ -428,7 +434,7 @@ namespace FFBPluginGUI {
             // 
             // metroButton6
             // 
-            this->metroButton6->Location = System::Drawing::Point(254, 395);
+            this->metroButton6->Location = System::Drawing::Point(254, 424);
             this->metroButton6->Name = L"metroButton6";
             this->metroButton6->Size = System::Drawing::Size(216, 23);
             this->metroButton6->TabIndex = 9;
@@ -439,7 +445,7 @@ namespace FFBPluginGUI {
             // 
             // metroButton7
             // 
-            this->metroButton7->Location = System::Drawing::Point(254, 424);
+            this->metroButton7->Location = System::Drawing::Point(254, 453);
             this->metroButton7->Name = L"metroButton7";
             this->metroButton7->Size = System::Drawing::Size(216, 23);
             this->metroButton7->TabIndex = 10;
@@ -461,7 +467,7 @@ namespace FFBPluginGUI {
             // 
             // metroButton8
             // 
-            this->metroButton8->Location = System::Drawing::Point(23, 453);
+            this->metroButton8->Location = System::Drawing::Point(23, 482);
             this->metroButton8->Name = L"metroButton8";
             this->metroButton8->Size = System::Drawing::Size(216, 23);
             this->metroButton8->TabIndex = 12;
@@ -472,7 +478,7 @@ namespace FFBPluginGUI {
             // 
             // metroButton9
             // 
-            this->metroButton9->Location = System::Drawing::Point(23, 540);
+            this->metroButton9->Location = System::Drawing::Point(23, 569);
             this->metroButton9->Name = L"metroButton9";
             this->metroButton9->Size = System::Drawing::Size(216, 23);
             this->metroButton9->TabIndex = 13;
@@ -483,7 +489,7 @@ namespace FFBPluginGUI {
             // 
             // metroButton10
             // 
-            this->metroButton10->Location = System::Drawing::Point(254, 540);
+            this->metroButton10->Location = System::Drawing::Point(254, 569);
             this->metroButton10->Name = L"metroButton10";
             this->metroButton10->Size = System::Drawing::Size(216, 23);
             this->metroButton10->TabIndex = 14;
@@ -494,7 +500,7 @@ namespace FFBPluginGUI {
             // 
             // metroButton11
             // 
-            this->metroButton11->Location = System::Drawing::Point(23, 569);
+            this->metroButton11->Location = System::Drawing::Point(23, 598);
             this->metroButton11->Name = L"metroButton11";
             this->metroButton11->Size = System::Drawing::Size(216, 23);
             this->metroButton11->TabIndex = 15;
@@ -505,7 +511,7 @@ namespace FFBPluginGUI {
             // 
             // metroButton12
             // 
-            this->metroButton12->Location = System::Drawing::Point(23, 598);
+            this->metroButton12->Location = System::Drawing::Point(23, 627);
             this->metroButton12->Name = L"metroButton12";
             this->metroButton12->Size = System::Drawing::Size(216, 23);
             this->metroButton12->TabIndex = 16;
@@ -911,7 +917,7 @@ namespace FFBPluginGUI {
             // 
             // metroButton37
             // 
-            this->metroButton37->Location = System::Drawing::Point(23, 482);
+            this->metroButton37->Location = System::Drawing::Point(23, 511);
             this->metroButton37->Name = L"metroButton37";
             this->metroButton37->Size = System::Drawing::Size(216, 23);
             this->metroButton37->TabIndex = 46;
@@ -966,7 +972,7 @@ namespace FFBPluginGUI {
             // 
             // metroButton43
             // 
-            this->metroButton43->Location = System::Drawing::Point(254, 482);
+            this->metroButton43->Location = System::Drawing::Point(254, 511);
             this->metroButton43->Name = L"metroButton43";
             this->metroButton43->Size = System::Drawing::Size(216, 23);
             this->metroButton43->TabIndex = 52;
@@ -1077,7 +1083,7 @@ namespace FFBPluginGUI {
             // 
             // metroButton40
             // 
-            this->metroButton40->Location = System::Drawing::Point(23, 511);
+            this->metroButton40->Location = System::Drawing::Point(23, 540);
             this->metroButton40->Name = L"metroButton40";
             this->metroButton40->Size = System::Drawing::Size(216, 23);
             this->metroButton40->TabIndex = 59;
@@ -1088,7 +1094,7 @@ namespace FFBPluginGUI {
             // 
             // metroButton46
             // 
-            this->metroButton46->Location = System::Drawing::Point(254, 598);
+            this->metroButton46->Location = System::Drawing::Point(254, 627);
             this->metroButton46->Name = L"metroButton46";
             this->metroButton46->Size = System::Drawing::Size(216, 23);
             this->metroButton46->TabIndex = 60;
@@ -1111,7 +1117,7 @@ namespace FFBPluginGUI {
             // 
             // metroButton47
             // 
-            this->metroButton47->Location = System::Drawing::Point(254, 569);
+            this->metroButton47->Location = System::Drawing::Point(254, 598);
             this->metroButton47->Name = L"metroButton47";
             this->metroButton47->Size = System::Drawing::Size(216, 23);
             this->metroButton47->TabIndex = 62;
@@ -1232,7 +1238,7 @@ namespace FFBPluginGUI {
             // 
             // metroButton58
             // 
-            this->metroButton58->Location = System::Drawing::Point(254, 366);
+            this->metroButton58->Location = System::Drawing::Point(254, 395);
             this->metroButton58->Name = L"metroButton58";
             this->metroButton58->Size = System::Drawing::Size(216, 23);
             this->metroButton58->TabIndex = 72;
@@ -1287,7 +1293,7 @@ namespace FFBPluginGUI {
             //
             // metroButton63
             //
-            this->metroButton63->Location = System::Drawing::Point(254, 511);
+            this->metroButton63->Location = System::Drawing::Point(254, 540);
             this->metroButton63->Name = L"metroButton63";
             this->metroButton63->Size = System::Drawing::Size(216, 23);
             this->metroButton63->TabIndex = 77;
@@ -1298,7 +1304,7 @@ namespace FFBPluginGUI {
             //
             // metroButton64
             //
-            this->metroButton64->Location = System::Drawing::Point(23, 424);
+            this->metroButton64->Location = System::Drawing::Point(23, 453);
             this->metroButton64->Name = L"metroButton64";
             this->metroButton64->Size = System::Drawing::Size(216, 23);
             this->metroButton64->TabIndex = 78;
@@ -1320,7 +1326,7 @@ namespace FFBPluginGUI {
             //
             // metroButton66
             //
-            this->metroButton66->Location = System::Drawing::Point(254, 453);
+            this->metroButton66->Location = System::Drawing::Point(254, 482);
             this->metroButton66->Name = L"metroButton66";
             this->metroButton66->Size = System::Drawing::Size(216, 23);
             this->metroButton66->TabIndex = 80;
@@ -1329,9 +1335,31 @@ namespace FFBPluginGUI {
             this->metroButton66->UseSelectable = true;
             this->metroButton66->Click += gcnew System::EventHandler(this, &MameSelect::metroButton66_Click);
             // 
+            // metroButton67
+            // 
+            this->metroButton67->Location = System::Drawing::Point(254, 337);
+            this->metroButton67->Name = L"metroButton67";
+            this->metroButton67->Size = System::Drawing::Size(216, 23);
+            this->metroButton67->TabIndex = 81;
+            this->metroButton67->TabStop = false;
+            this->metroButton67->Text = L"Battle Gear";
+            this->metroButton67->UseSelectable = true;
+            this->metroButton67->Click += gcnew System::EventHandler(this, &MameSelect::metroButton67_Click);
+            // 
+            // metroButton68
+            // 
+            this->metroButton68->Location = System::Drawing::Point(23, 366);
+            this->metroButton68->Name = L"metroButton68";
+            this->metroButton68->Size = System::Drawing::Size(216, 23);
+            this->metroButton68->TabIndex = 82;
+            this->metroButton68->TabStop = false;
+            this->metroButton68->Text = L"Battle Gear 2";
+            this->metroButton68->UseSelectable = true;
+            this->metroButton68->Click += gcnew System::EventHandler(this, &MameSelect::metroButton68_Click);
+            // 
             // MameSelect
             // 
-            this->ClientSize = System::Drawing::Size(961, 635);
+            this->ClientSize = System::Drawing::Size(961, 664);
             this->Controls->Add(this->metroCheckBox6);
             this->Controls->Add(this->metroButton46);
             this->Controls->Add(this->metroButton40);
@@ -1403,6 +1431,8 @@ namespace FFBPluginGUI {
             this->Controls->Add(this->metroButton64);
             this->Controls->Add(this->metroButton65);
             this->Controls->Add(this->metroButton66);
+            this->Controls->Add(this->metroButton67);
+            this->Controls->Add(this->metroButton68);
             this->Controls->Add(this->metroButton4);
             this->Controls->Add(this->metroButton18);
             this->Controls->Add(this->metroButton19);
@@ -2113,6 +2143,18 @@ namespace FFBPluginGUI {
     {
         this->Hide();
         DangCurv^ form = gcnew DangCurv(this);
+        form->ShowDialog();
+    }
+    private: System::Void metroButton67_Click(System::Object^ sender, System::EventArgs^ e)
+    {
+        this->Hide();
+        BattleGear^ form = gcnew BattleGear(this);
+        form->ShowDialog();
+    }
+    private: System::Void metroButton68_Click(System::Object^ sender, System::EventArgs^ e)
+    {
+        this->Hide();
+        BattleGear2^ form = gcnew BattleGear2(this);
         form->ShowDialog();
     }
     private: System::Void metroButton40_Click_1(System::Object^ sender, System::EventArgs^ e) //Double Axle

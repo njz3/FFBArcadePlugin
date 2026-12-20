@@ -102,6 +102,7 @@ marked *MAME njz3* use `wheel_motor` outputs that the official MAME 0.289 does n
 - Afterburner II
 - Alien 3: The Gun
 - Aqua Jet: the air spring that shakes the jet ski is played as a vibration of the wheel (sine and rumble settings)
+- Battle Gear, Battle Gear 2 (*MAME njz3*, mame3d only)
 - Beast Busters
 - California Speed
 - Cart Fury
