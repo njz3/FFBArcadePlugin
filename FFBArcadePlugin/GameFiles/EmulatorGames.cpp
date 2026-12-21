@@ -62,7 +62,7 @@ static const EmulatorGame games[] = {
 	// MAME
 	{ { "cartfury" }, L"CartFury", Racing, Make<SignedWheelMotor> },
 	{ { "overrev", "overrevba", "overrevb" }, L"OverRev", Racing, Make<Model2DriveBoard> },
-	{ { "vr" }, L"VirtuaRacing", Racing & ~PowerMode, Make<VirtuaRacingDriveBoard> },
+	{ { "vr", "vformula" }, L"VirtuaRacing", Racing & ~PowerMode, Make<VirtuaRacingDriveBoard> },
 	{ { "smgp", "smgp6", "smgp5", "smgpu", "smgpu1", "smgpu2", "smgpj", "smgpja", "smgpd", "smgp6d", "smgp5d", "smgpud", "smgpu1d", "smgpu2d", "smgpjd" }, L"SuperMonacoGP", Force | Alternative | FeedbackLength | Spring | Sine | FullSine, Make<SuperMonacoGPShaker> },
 	{ { "roadedge" }, L"RoadEdge", Racing, Make<Hng64WheelMotor> },
 	{ { "xrally" }, L"XRally", Racing, Make<Hng64WheelMotor> },

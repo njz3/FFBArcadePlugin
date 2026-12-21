@@ -17,7 +17,7 @@ along with FFB Arcade Plugin.If not, see < https://www.gnu.org/licenses/>.
 
 namespace ffb
 {
-	// Model 1 drive board of Virtua Racing: a command on the digit0 output
+	// Model 1 drive board of Virtua Racing and Virtua Formula: a command on the digit0 output
 	class VirtuaRacingDriveBoard : public OutputBoard
 	{
 	public:

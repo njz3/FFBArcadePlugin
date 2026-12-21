@@ -166,6 +166,12 @@ default, or a "Test Mode" DIP switch in MAME's menu, Tab) and kept in the game's
 In the test menu, Game Assignments, set CABINET TYPE to UPRIGHT, or to anything but STANDARD. With STANDARD, the game
 sends no command to its Motor PCB.
 
+Virtua Formula (vformula) shares the force code, the settings and the GUI page of Virtua Racing, but it has no such
+setting and sends no Motor PCB command in a race: it describes the car (speed, engine, wheels off the track, shocks) to
+the computer of its moving cabinet, which is left to work out the force and which MAME does not emulate. Only the
+effects that need no command play: turn on the Force Spring Effect to have the wheel centre itself, and the damper if
+wanted.
+
 ##### Rave Racer
 
 Set FEEDBACK STEERING to ON: turn the "Test Mode" DIP switch on in MAME's DIP Switches menu, then TEST MODE >

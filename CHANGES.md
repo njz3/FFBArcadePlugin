@@ -7,6 +7,10 @@ between two tags is named `<version>.<commits since the tag>-g<commit>` (see `Wr
 
 ## Unreleased
 
+- MAME: Virtua Formula (vformula) is handled as Virtua Racing: same force code, same settings (VirtuaRacing in
+  FFBPlugin.ini), same page in the GUI. In MAME it only gets the effects that need no command (Force Spring Effect,
+  damper): in a race the game sends no command to a Motor PCB, unlike Virtua Racing, but the state of the car to the
+  computer of its moving cabinet, which is not emulated.
 - MAME: Battle Gear (batlgear) and Battle Gear 2 (batlgr2, batlgr2a) have their force feedback, with their pages in
   the GUI and their settings in FFBPlugin.ini (BattleGear, BattleGear2). They need MAME njz3 mame3d, whose Type Zero
   driver sends their wheel motor as `wheel_motor` in the encoding of Speed Up: the I/O CPU of the game writes a

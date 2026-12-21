@@ -747,7 +747,7 @@ namespace FFBPluginGUI {
             this->metroButton33->Size = System::Drawing::Size(216, 23);
             this->metroButton33->TabIndex = 37;
             this->metroButton33->TabStop = false;
-            this->metroButton33->Text = L"Virtua Racing";
+            this->metroButton33->Text = L"Virtua Racing / Virtua Formula";
             this->metroButton33->UseSelectable = true;
             this->metroButton33->Click += gcnew System::EventHandler(this, &MameSelect::metroButton33_Click);
             // 
@@ -1932,7 +1932,7 @@ namespace FFBPluginGUI {
         UnderFire^ obj1 = gcnew UnderFire(this);
         obj1->ShowDialog();
     }
-    private: System::Void metroButton33_Click(System::Object^ sender, System::EventArgs^ e)//Virtua Racing
+    private: System::Void metroButton33_Click(System::Object^ sender, System::EventArgs^ e)//Virtua Racing / Virtua Formula
     {
         this->Hide();
         VirtuaRacing^ obj1 = gcnew VirtuaRacing(this);

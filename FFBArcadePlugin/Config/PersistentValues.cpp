@@ -35,7 +35,7 @@ static const PersistentMaxForceKeys persistentMaxForceKeys[] = {
 	{ SUPERMODEL_, { "srally2", "srally2x", "srally2p", "srally2pa" }, PERSISTENT_KEYS("SRally2") },
 	{ SUPERMODEL_, { "ecau", "eca", "ecap", "ecaj" }, PERSISTENT_KEYS("ECA") },
 	// MAME_
-	{ MAME_, { "vr" }, PERSISTENT_KEYS("VirtuaRacing") },
+	{ MAME_, { "vr", "vformula" }, PERSISTENT_KEYS("VirtuaRacing") },
 	{ MAME_, { "sfrush", "sfrusha" }, PERSISTENT_KEYS("SFRush") },
 	{ MAME_, { "sfrushrk", "sfrushrkwo" }, PERSISTENT_KEYS("SFRushRock") },
 	{ MAME_, { "crusnwld", "crusnwld24", "crusnwld23", "crusnwld20", "crusnwld19", "crusnwld17" }, PERSISTENT_KEYS("CrusnWld") },
