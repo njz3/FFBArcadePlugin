@@ -25,6 +25,7 @@ along with FFB Arcade Plugin.If not, see < https://www.gnu.org/licenses/>.
 #include "Config/PersistentValues.h"
 #include "Core/GameIds.h"
 #include "Core/Devices.h"
+#include "Core/DirectInputLock.h"
 #include "../Version.h"
 #include "WrapperExports.h"
 
@@ -111,6 +112,8 @@ HRESULT WINAPI DirectInputDirectInputCreateEx(HINSTANCE hinst, DWORD dwVersion, 
 // DINPUT8 WRAPPER
 HRESULT WINAPI DirectInputDirectInput8Create(HINSTANCE hinst, DWORD dwVersion, REFIID riidltf, LPVOID* ppvOut, LPUNKNOWN punkOuter)
 {
+	if (config.gameId == MAME_)
+		SerializeDirectInputAcquire(); // before the emulator acquires its devices
 	LPVOID val = NULL;
 	HRESULT res = originalDirectInputDirectInput8Create(hinst, dwVersion, riidltf, &val, punkOuter);
 	// the wrapper deletes itself with the last Release
@@ -237,6 +240,8 @@ void Initialize()
 		sprintf_s(text, "FFB Arcade Plugin %s, SDL %d.%d.%d", FFB_VERSION_STRING, sdl.major, sdl.minor, sdl.patch);
 		ffb::Log::Write(text);
 	}
+	if (config.gameId == MAME_)
+		SerializeDirectInputAcquire(); // before SDL opens the joysticks
 	SDL_SetHint(SDL_HINT_JOYSTICK_RAWINPUT, "0");
 	if (SDL_Init(SDL_INIT_JOYSTICK | SDL_INIT_HAPTIC | SDL_INIT_GAMECONTROLLER) < 0)
 	{

@@ -80,6 +80,7 @@
       <Filter>GameFiles</Filter>
     </ClCompile>
     <ClCompile Include="Core\Devices.cpp" />
+    <ClCompile Include="Core\DirectInputLock.cpp" />
     <ClCompile Include="Config\PersistentValues.cpp" />
     <ClCompile Include="DllMain.cpp" />
     <ClCompile Include="GameFiles\Daytona3.cpp">
@@ -302,6 +303,9 @@
       <Filter>Common Header Files</Filter>
     </ClInclude>
     <ClInclude Include="Core\Devices.h">
+      <Filter>Common Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="Core\DirectInputLock.h">
       <Filter>Common Header Files</Filter>
     </ClInclude>
     <ClInclude Include="WrapperExports.h">

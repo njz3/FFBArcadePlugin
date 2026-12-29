@@ -7,6 +7,9 @@ between two tags is named `<version>.<commits since the tag>-g<commit>` (see `Wr
 
 ## Unreleased
 
+- MAME: the plugin no longer blocks now and then at startup (no force at all, and Esc ignored). DirectInput can wait for
+  ever when two threads call Acquire at the same time, as MAME and SDL do while they open the wheel: these calls now
+  take turns (Core/DirectInputLock.cpp). The other games are not changed.
 - MAME: Virtua Formula (vformula) is handled as Virtua Racing: same force code, same settings (VirtuaRacing in
   FFBPlugin.ini), same page in the GUI. In MAME it only gets the effects that need no command (Force Spring Effect,
   damper): in a race the game sends no command to a Motor PCB, unlike Virtua Racing, but the state of the car to the
