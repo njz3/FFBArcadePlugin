@@ -4,9 +4,11 @@
 #include "Log.h"
 
 typedef HRESULT(STDMETHODCALLTYPE* DeviceMethod)(void* device);
+typedef HRESULT(STDMETHODCALLTYPE* SetPropertyMethod)(void* device, REFGUID property, LPCDIPROPHEADER value);
 typedef HRESULT(WINAPI* DirectInput8CreateFunction)(HINSTANCE hinst, DWORD dwVersion, REFIID riidltf, LPVOID* ppvOut, LPUNKNOWN punkOuter);
 
 // Positions in the virtual table of IDirectInputDevice8A and IDirectInputDevice8W
+static const int SetPropertySlot = 6;
 static const int AcquireSlot = 7;
 static const int UnacquireSlot = 8;
 
@@ -15,6 +17,7 @@ static const int UnacquireSlot = 8;
 static CRITICAL_SECTION acquireLock;
 
 enum { Ansi, Unicode, Interfaces };
+static SetPropertyMethod originalSetProperty[Interfaces];
 static DeviceMethod originalAcquire[Interfaces];
 static DeviceMethod originalUnacquire[Interfaces];
 
@@ -36,12 +39,20 @@ template<int Interface> static HRESULT STDMETHODCALLTYPE LockedUnacquire(void* d
 	return CallLocked(originalUnacquire[Interface], device);
 }
 
-static bool ReplaceMethod(void** table, int slot, DeviceMethod replacement, DeviceMethod& original)
+// No event queue: the caller reads the state of the device instead, as SDL does with this answer
+template<int Interface> static HRESULT STDMETHODCALLTYPE SetPropertyWithoutQueue(void* device, REFGUID property, LPCDIPROPHEADER value)
+{
+	if (&property == &DIPROP_BUFFERSIZE)
+		return DI_POLLEDDEVICE;
+	return originalSetProperty[Interface](device, property, value);
+}
+
+template<class Method> static bool ReplaceMethod(void** table, int slot, Method replacement, Method& original)
 {
 	DWORD protection;
 	if (!VirtualProtect(&table[slot], sizeof(void*), PAGE_READWRITE, &protection))
 		return false;
-	original = (DeviceMethod)table[slot]; // before the replacement, which calls it
+	original = (Method)table[slot]; // before the replacement, which calls it
 	InterlockedExchangePointer(&table[slot], (void*)replacement);
 	VirtualProtect(&table[slot], sizeof(void*), protection, &protection);
 	return true;
@@ -62,8 +73,9 @@ static bool LockInterface(DirectInput8CreateFunction create, REFIID interfaceId)
 		void** table = *(void***)device;
 		// the same table for both interfaces: already done
 		replaced = table[AcquireSlot] == (void*)&LockedAcquire<Ansi>
-			|| (ReplaceMethod(table, AcquireSlot, &LockedAcquire<Interface>, originalAcquire[Interface])
-				&& ReplaceMethod(table, UnacquireSlot, &LockedUnacquire<Interface>, originalUnacquire[Interface]));
+			|| (ReplaceMethod<SetPropertyMethod>(table, SetPropertySlot, &SetPropertyWithoutQueue<Interface>, originalSetProperty[Interface])
+				&& ReplaceMethod<DeviceMethod>(table, AcquireSlot, &LockedAcquire<Interface>, originalAcquire[Interface])
+				&& ReplaceMethod<DeviceMethod>(table, UnacquireSlot, &LockedUnacquire<Interface>, originalUnacquire[Interface]));
 		device->Release();
 	}
 	directInput->Release();
