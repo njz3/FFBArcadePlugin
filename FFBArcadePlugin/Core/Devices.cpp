@@ -42,6 +42,11 @@ void OpenInputDevice2()
 	}
 }
 
+void PauseBeforeNewEffect()
+{
+	SDL_Delay(50);
+}
+
 static void OpenHapticDevice(LPCWSTR guidSetting, SDL_Joystick*& controller, int& joystickIndex, SDL_Haptic*& controllerHaptic, SDL_Haptic*& haptic)
 {
 	SDL_Joystick* joystick = OpenJoystickFromSetting(guidSetting, joystick1Index);
@@ -54,7 +59,10 @@ static void OpenHapticDevice(LPCWSTR guidSetting, SDL_Joystick*& controller, int
 
 	haptic = controllerHaptic;
 	if (SDL_HapticRumbleSupported(haptic) == SDL_TRUE)
+	{
+		PauseBeforeNewEffect();
 		SDL_HapticRumbleInit(controllerHaptic);
+	}
 }
 
 void OpenHapticDevice2()

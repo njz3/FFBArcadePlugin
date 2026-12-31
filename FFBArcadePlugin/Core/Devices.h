@@ -18,3 +18,8 @@ void OpenInputDevice2();
 // sets GameControllerN, joystick_indexN, ControllerHapticN and hapticN.
 void OpenHapticDevice2();
 void OpenHapticDevice3();
+
+// To be called before each creation of an effect (SDL_HapticNewEffect, SDL_HapticRumbleInit): waits 50 ms.
+// The vJoy driver sometimes refuses a command that closely follows another one, and the pid.dll of Windows
+// crashes when the refused command is the one that creates an effect.
+void PauseBeforeNewEffect();

@@ -52,6 +52,7 @@
     <ClInclude Include="GameFiles\WMMT.h" />
     <ClInclude Include="Core\Devices.h" />
     <ClInclude Include="Core\DirectInputLock.h" />
+    <ClInclude Include="Core\PidRetry.h" />
     <ClInclude Include="WrapperExports.h" />
     <ClInclude Include="Core\GameIds.h" />
     <ClInclude Include="Core\CRCCheck.h" />
@@ -149,6 +150,7 @@
     <ClCompile Include="GameFiles\WMMT.cpp" />
     <ClCompile Include="Core\Devices.cpp" />
     <ClCompile Include="Core\DirectInputLock.cpp" />
+    <ClCompile Include="Core\PidRetry.cpp" />
     <ClCompile Include="Config\PersistentValues.cpp" />
     <ClCompile Include="GameFiles\AliensExtermination.cpp" />
     <ClCompile Include="GameFiles\ArcticThunder.cpp" />

@@ -7,6 +7,12 @@ between two tags is named `<version>.<commits since the tag>-g<commit>` (see `Wr
 
 ## Unreleased
 
+- The effects are created one at a time when the plugin opens the wheel, with a pause of 50 ms before each one (about
+  half a second in all): the vJoy driver sometimes refuses a command that closely follows another one.
+- MAME: the game should no longer crash now and then at startup with a vJoy wheel. vJoy sometimes refuses a command
+  (about one effect in 500 when they are created in a loop, and also when BackForceFeeder closes), and the pid.dll of
+  Windows crashes when the refused command is the one that creates an effect. The command is now sent again
+  (Core/PidRetry.cpp). The other games are not changed.
 - MAME: the plugin should no longer block now and then at startup (no force at all, and Esc ignored). The DirectInput
   of Windows can wait for ever in Acquire when MAME and SDL open the wheel at the same time, or when SDL opens it again
   while a last read is still coming: these calls now take turns, and SDL reads the state of the wheel instead of using

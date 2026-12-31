@@ -26,6 +26,7 @@ along with FFB Arcade Plugin.If not, see < https://www.gnu.org/licenses/>.
 #include "Core/GameIds.h"
 #include "Core/Devices.h"
 #include "Core/DirectInputLock.h"
+#include "Core/PidRetry.h"
 #include "../Version.h"
 #include "WrapperExports.h"
 
@@ -227,6 +228,7 @@ static int CreateBaseEffect(SDL_Haptic* device, Uint16 type, Uint32 length_ms)
 	effect.type = type;
 	effect.condition.direction.type = SDL_HAPTIC_CARTESIAN;
 	effect.condition.length = length_ms;
+	PauseBeforeNewEffect();
 	return SDL_HapticNewEffect(device, &effect);
 }
 
@@ -241,7 +243,11 @@ void Initialize()
 		ffb::Log::Write(text);
 	}
 	if (config.gameId == MAME_)
-		SerializeDirectInputAcquire(); // before SDL opens the joysticks
+	{
+		// before SDL opens the joysticks
+		SerializeDirectInputAcquire();
+		RetryRefusedPidReports();
+	}
 	SDL_SetHint(SDL_HINT_JOYSTICK_RAWINPUT, "0");
 	if (SDL_Init(SDL_INIT_JOYSTICK | SDL_INIT_HAPTIC | SDL_INIT_GAMECONTROLLER) < 0)
 	{
@@ -322,6 +328,7 @@ void Initialize()
 	{
 		if ((SDL_HapticRumbleSupported(haptic) == SDL_TRUE && config.device1.enableRumble))
 		{
+			PauseBeforeNewEffect();
 			SDL_HapticRumbleInit(ControllerHaptic);
 			ffb::Log::Write("Rumble Init");
 		}
@@ -344,6 +351,7 @@ void Initialize()
 			tempEffect.constant.length = config.feedbackLength; // presumably is ms, but is not documented
 			tempEffect.constant.delay = 0;
 			tempEffect.constant.level = 9999; // this is an sint16 => -32768 to 32767
+			PauseBeforeNewEffect();
 			effects.effect_constant_id = SDL_HapticNewEffect(haptic, &tempEffect); // Upload the effect
 		}
 
